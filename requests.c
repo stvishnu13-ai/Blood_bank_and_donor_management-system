@@ -15,6 +15,7 @@ void makeEmergencyRequest(void)
 
     printf("Enter required blood group: ");
     scanf("%3s", request.bloodGroup);
+    toUpperStr(request.bloodGroup);
 
     index = findBloodGroupIndex(request.bloodGroup);
 
@@ -24,7 +25,11 @@ void makeEmergencyRequest(void)
     }
 
     printf("Enter number of units required: ");
-    scanf("%d", &request.units);
+    if (scanf("%d", &request.units) != 1) {
+        clearInputLine();
+        printf("Invalid number of units.\n");
+        return;
+    }
 
     if (request.units <= 0) {
         printf("Requested units must be greater than zero.\n");

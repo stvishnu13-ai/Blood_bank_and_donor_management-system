@@ -69,14 +69,34 @@ void saveBloodStock(void)
 void updateBloodStock(void)
 {
     char group[4];
-
+    int donorId;
     int units;
     int index;
+    const Donor *donor = NULL;
+    Donor anonDonor;
 
     BloodUnit *stockPointer = bloodStock;
 
-    printf("Enter donor blood group: ");
-    scanf("%3s", group);
+    printf("Enter donor ID (0 for anonymous donation): ");
+    if (scanf("%d", &donorId) != 1) {
+        clearInputLine();
+        printf("Invalid donor ID.\n");
+        return;
+    }
+
+    if (donorId > 0) {
+        donor = findDonorById(donorId);
+        if (donor == NULL) {
+            printf("Donor ID %d not found.\n", donorId);
+            return;
+        }
+        strcpy(group, donor->bloodGroup);
+        printf("Donor: %s | Blood Group: %s\n", donor->name, group);
+    } else {
+        printf("Enter donor blood group: ");
+        scanf("%3s", group);
+        toUpperStr(group);
+    }
 
     index = findBloodGroupIndex(group);
 
@@ -86,7 +106,11 @@ void updateBloodStock(void)
     }
 
     printf("Enter donated units to add: ");
-    scanf("%d", &units);
+    if (scanf("%d", &units) != 1) {
+        clearInputLine();
+        printf("Invalid number of units.\n");
+        return;
+    }
 
     if (units <= 0) {
         printf("Units must be greater than zero.\n");
@@ -96,6 +120,15 @@ void updateBloodStock(void)
     (stockPointer + index)->units += units;
 
     saveBloodStock();
+
+    if (donor != NULL) {
+        recordDonation(donor, units);
+    } else {
+        anonDonor.id = 0;
+        strcpy(anonDonor.name, "Anonymous");
+        strcpy(anonDonor.bloodGroup, group);
+        recordDonation(&anonDonor, units);
+    }
 
     printf("%d unit(s) added to %s stock.\n",
            units, group);

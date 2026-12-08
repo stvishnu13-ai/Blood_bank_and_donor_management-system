@@ -1,8 +1,23 @@
+#include <ctype.h>
 #include <stdio.h>
 #include "common.h"
 
 int minimumDonorAge = 18;
 int bloodBankOpen = 1;
+
+void toUpperStr(char *s)
+{
+    for (; *s != '\0'; s++) {
+        *s = (char)toupper((unsigned char)*s);
+    }
+}
+
+void clearInputLine(void)
+{
+    int ch;
+    while ((ch = getchar()) != '\n' && ch != EOF) {
+    }
+}
 
 void initializeSystem(void)
 {
@@ -51,6 +66,7 @@ void showDonationHistory(void)
     FILE *fp = fopen("donations.txt", "r");
 
     char line[200];
+    int hasRecords = 0;
 
     if (fp == NULL) {
         printf("No donation history available yet.\n");
@@ -61,7 +77,11 @@ void showDonationHistory(void)
 
     while (fgets(line, sizeof(line), fp) != NULL) {
         printf("%s", line);
+        hasRecords = 1;
     }
+
+    if (!hasRecords)
+        printf("No donation history available yet.\n");
 
     fclose(fp);
 }
@@ -97,8 +117,14 @@ int main(void)
         displayMenu();
 
         if (scanf("%d", &choice) != 1) {
-            printf("Invalid input.\n");
-            return 1;
+            if (feof(stdin)) {
+                printf("\nEnd of input. Exiting.\n");
+                break;
+            }
+            clearInputLine();
+            printf("Invalid input. Please enter a number.\n");
+            choice = -1;
+            continue;
         }
 
         switch (choice) {

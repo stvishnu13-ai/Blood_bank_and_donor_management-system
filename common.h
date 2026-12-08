@@ -43,10 +43,13 @@ void makeEmergencyRequest(void);
 void showDonationHistory(void);
 void showAllDonors(void);
 int getDonorCount(void);
+const Donor *findDonorById(int id);
 int findBloodGroupIndex(const char *group);
 void saveBloodStock(void);
 void loadBloodStock(void);
 void recordDonation(const Donor *donor, int units);
 void saveRequest(const BloodRequest *request);
+void toUpperStr(char *s);
+void clearInputLine(void);
 
 #endif

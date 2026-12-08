@@ -64,6 +64,21 @@ int getDonorCount(void)
     return donorCount;
 }
 
+const Donor *findDonorById(int id)
+{
+    int i;
+
+    if (donorCount == 0)
+        loadDonors();
+
+    for (i = 0; i < donorCount; i++) {
+        if (donors[i].id == id)
+            return &donors[i];
+    }
+
+    return NULL;
+}
+
 void registerDonor(void)
 {
     Donor d;
@@ -86,7 +101,11 @@ void registerDonor(void)
     scanf("%49s", d.name);
 
     printf("Enter age: ");
-    scanf("%d", &d.age);
+    if (scanf("%d", &d.age) != 1) {
+        clearInputLine();
+        printf("Invalid age.\n");
+        return;
+    }
 
     if (d.age < minimumDonorAge) {
         printf("Donor must be at least %d years old.\n",
@@ -99,6 +118,7 @@ void registerDonor(void)
 
     printf("Enter blood group (A+, A-, B+, B-, AB+, AB-, O+, O-): ");
     scanf("%3s", d.bloodGroup);
+    toUpperStr(d.bloodGroup);
 
     if (findBloodGroupIndex(d.bloodGroup) < 0) {
         printf("Invalid blood group.\n");
@@ -141,6 +161,7 @@ void searchDonor(void)
 
     printf("Enter blood group to search: ");
     scanf("%3s", group);
+    toUpperStr(group);
 
     for (i = 0; i < donorCount; i++) {
         if (strcmp(donors[i].bloodGroup, group) == 0) {
