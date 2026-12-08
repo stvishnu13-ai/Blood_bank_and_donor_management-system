@@ -1,75 +1,113 @@
-# Smart Parking and Vehicle Management System
+# Blood Bank and Donor Management System
 
-## Project Overview
+## Project 12 – C Programming Mini Project
 
-The **Smart Parking and Vehicle Management System** is a C programming mini-project designed to manage vehicle parking in a simple and organized way.
+## 1. Project Overview
 
-The system helps parking administrators register incoming vehicles, allocate available parking slots, calculate parking fees, manage vehicle exits, and maintain parking records.
+The Blood Bank and Donor Management System is a menu-driven application developed using the C programming language.
 
-This project demonstrates important C programming concepts such as arrays, functions, pointers, structures, unions, file handling, and storage classes.
+The system is designed to register blood donors, maintain blood group availability, record blood donations, search for matching blood groups and manage blood stock during emergency requests.
 
-## Problem Statement
+It helps maintain donor information and blood stock records in an organized way.
 
-Managing vehicle parking manually can create several problems:
+## 2. Problem Statement
 
-- **Manual record maintenance:** Writing vehicle details in registers takes time and can lead to mistakes.
-- **Parking slot confusion:** It can be difficult to identify which parking slots are available or occupied.
-- **Time-consuming fee calculation:** Calculating parking charges manually may result in errors.
-- **Difficulty tracking vehicles:** Finding details of currently parked vehicles can be inconvenient.
-- **Record management:** Maintaining entry and exit records manually makes it difficult to review parking activity.
+Develop a blood bank application to register donors, maintain blood group availability, record blood donations, search for matching blood groups and manage blood stock during emergency requests.
 
-## Proposed Solution
+### Problems Identified
 
-The Smart Parking and Vehicle Management System provides a simple menu-driven solution using the C programming language.
+- Manual donor registration takes time.
+- Maintaining blood group availability manually can cause errors.
+- Searching for donors with a particular blood group is difficult.
+- Tracking blood donations and stock is inconvenient.
+- Managing emergency blood requests requires updated stock information.
 
-It maintains vehicle information, allocates parking slots, calculates parking fees, updates slot availability when vehicles exit, and stores parking activity in a file.
+## 3. Objectives
 
-## Features
+- Register and maintain donor information.
+- Maintain blood stock for different blood groups.
+- Record blood donations.
+- Search donors according to blood group.
+- Check blood availability.
+- Manage emergency blood requests.
+- Store records using file handling.
 
-1. **Vehicle Registration** – Register incoming vehicles and store their details.
-2. **Automatic Parking Slot Allocation** – Assign an available parking slot to a vehicle.
-3. **Parking Slot Management** – Display available and occupied parking slots.
-4. **Active Vehicle Details** – View the vehicles currently parked.
-5. **Parking Fee Calculation** – Calculate parking charges based on parking duration.
-6. **Vehicle Exit Management** – Process vehicle exits and make the parking slot available again.
-7. **Parking Records** – Store vehicle entry and exit details in a file.
-8. **Menu-Driven Interface** – Provide simple options for users to operate the system.
+## 4. Features
 
-## Technologies Used
+1. **Donor Registration:** Register donors with their name, age, phone number, blood group and identification details.
+2. **Donor Search:** Search donors using their blood group.
+3. **Blood Stock Management:** Add donated units to the appropriate blood group stock.
+4. **Blood Availability:** Display the available stock for all eight blood groups.
+5. **Emergency Requests:** Check stock and process requests when sufficient units are available.
+6. **Donation History:** Store and display donation records.
+7. **File Handling:** Maintain donor, stock, donation and request information in text files.
+8. **Menu-Driven Interface:** Provide simple menu options to operate the system.
 
-- **Programming Language:** C
-- **Editor:** Visual Studio Code
-- **Compiler:** GCC (GNU Compiler Collection)
-- **Version Control:** Git
-- **Repository Hosting:** GitHub
+## 5. Technologies Used
 
-## C Programming Concepts Used
+- Programming Language: C
+- IDE: Visual Studio Code
+- Compiler: GCC
+- Version Control: Git
+- Repository Hosting: GitHub
 
-| Concept | Application in the Project |
+## 6. Mandatory C Concepts
+
+| C Concept | Implementation |
 |---|---|
-| Arrays | Store and manage parking slot and vehicle information |
-| Functions | Divide the program into smaller operations |
-| Pointers | Pass and access data through memory addresses |
-| Structures | Store vehicle details together |
-| Union | Store alternative vehicle identification information |
-| File Handling | Save parking entry and exit records |
-| Storage Classes | Demonstrate `auto`, `register`, `static`, and `extern` |
+| Arrays | Store donor records and blood stock |
+| Functions | Register, search, update stock and check availability |
+| Pointers | Access donor and blood stock records |
+| Structures | Donor, BloodUnit and BloodRequest |
+| Union | Store donor card number or another identification number |
+| File Pointers | Store donor details, donation history and requests |
+| Storage Classes | static, register, auto and extern |
 
-## How to Compile and Run
+## 7. Team Members and Responsibilities
+
+| Team Member | Responsibility | File |
+|---|---|---|
+| Vishnu S T | Donor Registration and Search | donor.c |
+| Vengatesh G | Blood Stock Management | stock.c |
+| Anbuchelvan V | Blood Availability and Emergency Requests | requests.c |
+| Sowmiya C | Donation History and Main Menu | reports.c |
+
+## 8. Project File Structure
+
+```text
+Blood_Bank_Project/
+│
+├── common.h
+├── donor.c
+├── stock.c
+├── requests.c
+├── reports.c
+│
+└── README.md
+```
+
+The following text files are created when the program runs:
+
+- donors.txt
+- blood_stock.txt
+- donations.txt
+- requests.txt
+
+## 9. How to Compile and Run
 
 ### Requirements
 
-- A Windows computer
-- GCC compiler installed
-- Visual Studio Code (or another C editor)
+- Windows computer
+- GCC compiler
+- Visual Studio Code
 
 ### Step 1: Install GCC
 
-Install GCC using MSYS2 from:
+Install MSYS2 from:
 
 https://www.msys2.org/
 
-Open the **MSYS2 UCRT64** terminal and run:
+Open the MSYS2 UCRT64 terminal and run:
 
 ```bash
 pacman -S mingw-w64-ucrt-x86_64-gcc
@@ -77,7 +115,7 @@ pacman -S mingw-w64-ucrt-x86_64-gcc
 
 ### Step 2: Check GCC Installation
 
-Open the VS Code terminal and run:
+Open the VS Code terminal and type:
 
 ```bash
 gcc --version
@@ -85,52 +123,56 @@ gcc --version
 
 ### Step 3: Open the Project Folder
 
-Open the project folder in Visual Studio Code.
+Open the Blood_Bank_Project folder in Visual Studio Code.
 
 ### Step 4: Compile the Program
 
-If the source file is named `smart_parking.c`, run:
+Run this command in the VS Code terminal:
 
 ```bash
-gcc -std=c11 -Wall -Wextra smart_parking.c -o smart_parking.exe
+gcc -std=c11 -Wall -Wextra donor.c stock.c requests.c reports.c -o blood_bank.exe
 ```
 
 ### Step 5: Run the Program
 
-On Windows PowerShell, run:
+In Windows PowerShell, type:
 
 ```powershell
-.\smart_parking.exe
+.\blood_bank.exe
 ```
 
-The program will display a menu through which the user can register vehicles, view parking slots, calculate fees, manage vehicle exits, and view records.
+## 10. How to Use the Application
 
-## Project Limitations
+1. Select option 1 to register a donor.
+2. Select option 2 to search for donors by blood group.
+3. Select option 3 to add donated units to blood stock.
+4. Select option 4 to check available blood stock.
+5. Select option 5 to make an emergency blood request.
+6. Select option 6 to view all registered donors.
+7. Select option 7 to view donation history.
+8. Select option 0 to exit the application.
 
-- The current parking information is maintained in memory and resets when the program is restarted.
-- The parking activity log is stored in a local text file.
-- The system is designed as a basic console-based application.
-- The project does not use a database or graphical user interface.
+## 11. Limitations
 
-## Future Enhancements
+- This is a basic educational console-based application.
+- It does not use a database.
+- It does not include user authentication.
+- It does not verify medical eligibility or blood compatibility.
+- Records are stored in local text files.
+
+## 12. Future Enhancements
 
 - Add a graphical user interface.
-- Integrate a database for permanent vehicle and parking information.
-- Add user login and administrator authentication.
-- Support multiple parking areas.
-- Generate detailed daily and monthly parking reports.
+- Integrate a database for permanent storage.
+- Add administrator login.
+- Add donor eligibility verification.
+- Generate detailed blood stock reports.
+- Add blood expiry date tracking.
 
-## Team Members
+## 13. Conclusion
 
-| Member | Responsibility |
-|---|---|
-| Member 1 | Vehicle Registration |
-| Member 2 | Parking Slot Management |
-| Member 3 | Parking Fee Calculation |
-| Member 4 | Vehicle Exit and Reports |
+The Blood Bank and Donor Management System demonstrates how C programming concepts can be used to develop a simple application for blood bank management.
 
-*Replace the member labels with your actual team members' names.*
+It provides basic functions for donor registration, blood stock management, donor searching, blood availability checking and emergency blood requests.
 
-## Conclusion
-
-The Smart Parking and Vehicle Management System demonstrates how C programming can be used to solve a real-world parking management problem. It simplifies vehicle registration, parking slot allocation, fee calculation, and record maintenance while demonstrating fundamental C programming concepts.
+The project also demonstrates arrays, functions, pointers, structures, unions, file handling and storage classes.
